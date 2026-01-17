@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Campus Blue - Primary */
+    --background: 210 25% 97%;
+    --foreground: 207 90% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 207 90% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 207 90% 20%;
+
+    /* Campus Blue #005A9E → HSL: 207 100% 31% */
+    --primary: 207 100% 31%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 25% 94%;
+    --secondary-foreground: 207 90% 25%;
+
+    --muted: 210 20% 92%;
+    --muted-foreground: 207 30% 45%;
+
+    /* Accent for highlights */
+    --accent: 38 92% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    /* Mobility Green #4CAF50 → HSL: 122 39% 49% */
+    --success: 122 39% 49%;
+    --success-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Warm Amber for warnings/karma */
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 207 100% 31%;
+
+    --radius: 0.75rem;
+
+    /* Custom SpotShare University tokens */
+    --gradient-hero: linear-gradient(135deg, hsl(207 100% 31%) 0%, hsl(207 80% 45%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(122 39% 49%) 0%, hsl(122 45% 55%) 100%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 25% 97%) 100%);
+    --shadow-card: 0 4px 20px -4px hsl(207 90% 20% / 0.08);
+    --shadow-card-hover: 0 12px 32px -8px hsl(207 90% 20% / 0.15);
+    --shadow-elevated: 0 20px 40px -12px hsl(207 90% 20% / 0.2);
+    --shadow-glow: 0 0 40px hsl(207 100% 31% / 0.2);
+    --shadow-success-glow: 0 0 40px hsl(122 39% 49% / 0.3);
+  }
+
+  .dark {
+    --background: 207 40% 8%;
+    --foreground: 210 25% 98%;
+
+    --card: 207 35% 12%;
+    --card-foreground: 210 25% 98%;
+
+    --popover: 207 35% 12%;
+    --popover-foreground: 210 25% 98%;
+
+    --primary: 207 100% 45%;
+    --primary-foreground: 207 40% 8%;
+
+    --secondary: 207 30% 18%;
+    --secondary-foreground: 210 25% 90%;
+
+    --muted: 207 25% 20%;
+    --muted-foreground: 210 20% 55%;
+
+    --accent: 38 92% 55%;
+    --accent-foreground: 207 40% 8%;
+
+    --success: 122 45% 55%;
+    --success-foreground: 207 40% 8%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 207 40% 8%;
+
+    --border: 207 25% 20%;
+    --input: 207 25% 20%;
+    --ring: 207 100% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-card/90 backdrop-blur-xl border border-white/20;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .gradient-text {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .success-gradient {
+    background: var(--gradient-success);
+  }
+
+  .card-shadow {
+    box-shadow: var(--shadow-card);
+  }
+
+  .card-shadow-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .elevated-shadow {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .glow-shadow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .success-glow {
+    box-shadow: var(--shadow-success-glow);
+  }
+
+  /* Live ticker animation */
+  .ticker-scroll {
+    animation: ticker 20s linear infinite;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Verified badge */
+  .verified-badge {
+    @apply inline-flex items-center justify-center w-4 h-4 rounded-full bg-primary text-primary-foreground;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-bounce-subtle {
+    animation: bounce-subtle 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  border-radius: var(--radius);
+}
+
+/* Available spot (Green) */
+.spot-available .spot-marker {
+  background: hsl(122 39% 49%);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.4);
+  border: 3px solid white;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.spot-available .spot-marker.selected {
+  background: linear-gradient(135deg, hsl(122 39% 49%) 0%, hsl(122 45% 55%) 100%);
+  transform: scale(1.15);
+  z-index: 1000;
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.5);
+}
+
+.spot-available .spot-marker:hover {
+  transform: scale(1.1);
+}
+
+/* Occupied spot (Red) */
+.spot-occupied .spot-marker {
+  background: hsl(0 84% 60%);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 24px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+  border: 3px solid white;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+/* User location marker - Campus Blue */
+.user-location-marker {
+  position: relative;
+}
+
+.user-marker-dot {
+  width: 18px;
+  height: 18px;
+  background: hsl(207 100% 31%);
+  border: 3px solid white;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 90, 158, 0.4);
+}
+
+.user-marker-pulse {
+  width: 44px;
+  height: 44px;
+  background: hsl(207 100% 31% / 0.3);
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Legacy price marker support */
+.custom-price-marker .price-marker {
+  background: hsl(207 100% 31%);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(0, 90, 158, 0.3);
+  border: 2px solid white;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.custom-price-marker .price-marker.selected {
+  background: linear-gradient(135deg, hsl(207 100% 31%) 0%, hsl(207 80% 45%) 100%);
+  transform: scale(1.15);
+  z-index: 1000;
+}
+
+.custom-price-marker .price-marker:hover {
+  transform: scale(1.1);
+}
